@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeaveFlow — Leave Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   LEAVEFLOW — Lovable-Inspired Warm Modern Theme
+   ================================================================ */
+:root {
+  --bg:           #faf9f7;
+  --bg-card:      #ffffff;
+  --bg-sidebar:   #1b1535;
+  --bg-sidebar-h: rgba(255,255,255,.06);
+  --bg-sidebar-a: rgba(255,255,255,.10);
+  --bg-input:     #f5f3f0;
+  --bg-topbar:    rgba(255,255,255,.85);
+  --border:       #e9e6e0;
+  --border-lt:    #f0ede8;
+  --text:         #1c1917;
+  --text2:        #78716c;
+  --text3:        #a8a29e;
+  --text-sb:      rgba(255,255,255,.5);
+  --text-sb-a:    #fff;
+  --indigo:       #6366f1; --indigo-l: rgba(99,102,241,.08);  --indigo-g: rgba(99,102,241,.18);
+  --emerald:      #10b981; --emerald-l: rgba(16,185,129,.08);
+  --amber:        #f59e0b; --amber-l: rgba(245,158,11,.08);
+  --rose:         #f43f5e; --rose-l: rgba(244,63,94,.08);
+  --sky:          #0ea5e9; --sky-l: rgba(14,165,233,.08);
+  --violet:       #8b5cf6; --violet-l: rgba(139,92,246,.08);
+  --r: 12px; --r-lg: 16px; --r-xl: 20px;
+  --sh-card: 0 1px 3px rgba(28,25,23,.04), 0 0 0 1px rgba(28,25,23,.03);
+  --sh-md: 0 4px 12px rgba(28,25,23,.06);
+  --sh-lg: 0 8px 30px rgba(28,25,23,.08);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Outfit',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--indigo);text-decoration:none}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(0,0,0,.08);border-radius:3px}
+
+/* ── LOGIN ── */
+.login-page{min-height:100vh;display:flex;background:linear-gradient(135deg,#1b1535 0%,#312e81 50%,#4338ca 100%);position:relative;overflow:hidden}
+.login-page::before{content:'';position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(99,102,241,.25),transparent 70%);top:-250px;right:-150px;border-radius:50%;pointer-events:none}
+.login-page::after{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(16,185,129,.15),transparent 70%);bottom:-150px;left:-100px;border-radius:50%;pointer-events:none}
+.login-left{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px;position:relative;z-index:1;color:#fff}
+.login-brand{display:flex;align-items:center;gap:14px;margin-bottom:40px}
+.login-brand-icon{width:56px;height:56px;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;border:1px solid rgba(255,255,255,.12)}
+.login-brand h1{font-family:'Fraunces',Georgia,serif;font-size:28px;font-weight:600;letter-spacing:-.3px}
+.login-tagline{font-size:46px;font-weight:700;line-height:1.1;letter-spacing:-1.5px;max-width:500px;text-align:center}
+.login-tagline span{background:linear-gradient(135deg,#a5b4fc,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.login-desc{margin-top:18px;font-size:16px;color:rgba(255,255,255,.55);max-width:400px;text-align:center;line-height:1.7}
+.login-features{margin-top:44px;display:flex;gap:32px}
+.login-feat{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:rgba(255,255,255,.6)}
+.login-feat-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px rgba(16,185,129,.5)}
+.login-right{width:500px;display:flex;align-items:center;justify-content:center;padding:60px;position:relative;z-index:1}
+.login-card{width:100%;background:var(--bg-card);border-radius:var(--r-xl);padding:44px;box-shadow:0 25px 60px rgba(0,0,0,.25)}
+.login-card h2{font-size:24px;font-weight:700;margin-bottom:4px}
+.login-card .sub{font-size:14px;color:var(--text2);margin-bottom:28px}
+
+/* forms */
+.fg{margin-bottom:20px}
+.fg label{display:block;font-size:12.5px;font-weight:600;color:var(--text2);margin-bottom:6px;letter-spacing:.2px}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:'Outfit',sans-serif;background:var(--bg-input);color:var(--text);transition:border-color .2s,box-shadow .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px var(--indigo-l);background:#fff}
+.fg input::placeholder{color:var(--text3)}
+.fg textarea{resize:vertical;min-height:72px}
+.fg select{cursor:pointer}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg.full{grid-column:1/-1}
+
+/* tabs in login */
+.login-tabs{display:flex;gap:0;margin-bottom:28px;background:var(--bg-input);border-radius:10px;padding:4px}
+.login-tab{flex:1;padding:10px;text-align:center;font-size:13px;font-weight:600;border-radius:8px;cursor:pointer;color:var(--text2);transition:all .2s;border:none;background:none;font-family:'Outfit',sans-serif}
+.login-tab.active{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.login-tab:hover:not(.active){color:var(--text)}
+.login-panel{display:none}
+.login-panel.active{display:block;animation:fadeUp .3s ease-out}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border:none;border-radius:8px;font-size:14px;font-weight:600;font-family:'Outfit',sans-serif;cursor:pointer;transition:all .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--indigo);color:#fff}
+.btn-primary:hover{background:#4f46e5;box-shadow:0 4px 14px var(--indigo-g)}
+.btn-full{width:100%}
+.btn-approve{background:var(--emerald-l);color:#065f46;border:1.5px solid rgba(16,185,129,.18)}
+.btn-approve:hover{background:rgba(16,185,129,.15)}
+.btn-reject{background:var(--rose-l);color:#9f1239;border:1.5px solid rgba(244,63,94,.18)}
+.btn-reject:hover{background:rgba(244,63,94,.15)}
+.btn-sm{padding:7px 14px;font-size:12px}
+.btn-ghost{background:transparent;color:var(--text2);border:1.5px solid var(--border)}
+.btn-ghost:hover{border-color:var(--text3);color:var(--text)}
+
+/* alerts / toasts */
+.toast-container{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+.toast{padding:14px 20px;border-radius:var(--r);font-size:13px;font-weight:500;display:flex;align-items:center;gap:10px;box-shadow:var(--sh-lg);animation:slideIn .35s ease-out;max-width:400px}
+.toast-success{background:#ecfdf5;color:#065f46;border:1px solid rgba(16,185,129,.2)}
+.toast-error{background:#fff1f2;color:#9f1239;border:1px solid rgba(244,63,94,.2)}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(40px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* accounts info */
+.accs{margin-top:28px;padding-top:22px;border-top:1px solid var(--border-lt)}
+.accs h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:10px}
+.acc-row{display:flex;align-items:center;padding:9px 14px;background:var(--bg-input);border-radius:8px;font-size:13px;margin-bottom:5px}
+.acc-role{font-weight:700;min-width:68px;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px}
+.acc-role.adm{color:var(--violet)}.acc-role.emp{color:var(--sky)}
+.acc-name{flex:1;margin-left:8px;color:var(--text2)}
+.acc-creds{margin-left:auto;font-family:'Courier New',monospace;font-size:11.5px;color:var(--text3)}
+
+/* ── APP LAYOUT ── */
+.app{display:none;min-height:100vh}
+.app.visible{display:flex}
+
+/* sidebar */
+.sidebar{width:264px;background:var(--bg-sidebar);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:50;overflow-y:auto}
+.sb-brand{padding:24px 24px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sb-brand-icon{width:42px;height:42px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.sb-brand h2{font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:600;color:#fff}
+.sb-brand small{display:block;font-size:11px;color:var(--text-sb);font-family:'Outfit',sans-serif;font-weight:400}
+.sb-nav{padding:18px 14px;flex:1}
+.nav-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:rgba(255,255,255,.2);padding:14px 12px 6px}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 12px;margin-bottom:2px;border-radius:8px;font-size:14px;font-weight:500;color:var(--text-sb);cursor:pointer;transition:all .15s;position:relative}
+.nav-item:hover{background:var(--bg-sidebar-h);color:rgba(255,255,255,.85)}
+.nav-item.active{background:var(--bg-sidebar-a);color:var(--text-sb-a)}
+.nav-item.active::before{content:'';position:absolute;left:-14px;top:8px;width:3px;height:20px;background:var(--indigo);border-radius:0 3px 3px 0}
+.nav-icon{font-size:17px;width:22px;text-align:center;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--rose);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;min-width:22px;text-align:center}
+.sb-footer{padding:16px 16px 22px;border-top:1px solid rgba(255,255,255,.06)}
+.sb-user{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.04)}
+.sb-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+.sb-avatar.adm{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.sb-avatar.emp{background:linear-gradient(135deg,#0ea5e9,#06b6d4)}
+.sb-user-name{font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-user-role{font-size:11px;color:var(--text-sb)}
+.signout-btn{display:block;width:100%;margin-top:10px;padding:9px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);color:var(--text-sb);font-size:13px;font-weight:500;font-family:'Outfit',sans-serif;cursor:pointer;text-align:center;transition:all .15s}
+.signout-btn:hover{background:rgba(244,63,94,.1);color:#fca5a5;border-color:rgba(244,63,94,.18)}
+
+/* main area */
+.main{flex:1;margin-left:264px;min-height:100vh}
+.topbar{height:64px;background:var(--bg-topbar);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-lt);display:flex;align-items:center;padding:0 32px;position:sticky;top:0;z-index:40}
+.topbar-title{font-size:15px;font-weight:600;color:var(--text)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.topbar-pill{font-size:11.5px;font-weight:700;padding:5px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px}
+.topbar-pill.adm{background:var(--violet-l);color:var(--violet)}
+.topbar-pill.emp{background:var(--sky-l);color:var(--sky)}
+.page-content{padding:28px 32px 50px;max-width:1200px;animation:fadeUp .35s ease-out}
+.page-header{margin-bottom:28px}
+.page-header h1{font-family:'Fraunces',Georgia,serif;font-size:28px;font-weight:600;letter-spacing:-.5px;margin-bottom:4px}
+.page-header p{font-size:14px;color:var(--text2)}
+
+/* stat cards */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:28px}
+.stat-card{background:var(--bg-card);border:1px solid var(--border-lt);border-radius:var(--r-lg);padding:24px;box-shadow:var(--sh-card);transition:all .25s;position:relative;overflow:hidden}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+.stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.stat-card.c-indigo::after{background:var(--indigo)}.stat-card.c-emerald::after{background:var(--emerald)}
+.stat-card.c-amber::after{background:var(--amber)}.stat-card.c-rose::after{background:var(--rose)}
+.stat-card.c-sky::after{background:var(--sky)}.stat-card.c-violet::after{background:var(--violet)}
+.stat-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px}
+.stat-icon.i-indigo{background:var(--indigo-l)}.stat-icon.i-emerald{background:var(--emerald-l)}
+.stat-icon.i-amber{background:var(--amber-l)}.stat-icon.i-rose{background:var(--rose-l)}
+.stat-icon.i-sky{background:var(--sky-l)}.stat-icon.i-violet{background:var(--violet-l)}
+.stat-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text3);margin-bottom:6px}
+.stat-value{font-size:32px;font-weight:700;line-height:1}
+.v-indigo{color:var(--indigo)}.v-emerald{color:var(--emerald)}.v-amber{color:var(--amber)}
+.v-rose{color:var(--rose)}.v-sky{color:var(--sky)}.v-violet{color:var(--violet)}
+.stat-sub{font-size:12px;color:var(--text2);margin-top:5px}
+
+/* cards + tables */
+.card{background:var(--bg-card);border:1px solid var(--border-lt);border-radius:var(--r-lg);box-shadow:var(--sh-card);margin-bottom:20px;overflow:hidden}
+.card-hd{padding:18px 24px;border-bottom:1px solid var(--border-lt);display:flex;align-items:center;gap:10px}
+.card-hd h3{font-size:15px;font-weight:600}
+.card-bd{padding:24px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{padding:11px 20px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--text3);background:#fafaf8;border-bottom:1px solid var(--border-lt)}
+td{padding:14px 20px;font-size:14px;border-bottom:1px solid var(--border-lt);color:var(--text2)}
+tbody tr{transition:background .15s}tbody tr:hover{background:#fdfcfa}tbody tr:last-child td{border-bottom:none}
+.emp-name{color:var(--text);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.badge-PENDING{background:var(--amber-l);color:#92400e}.badge-PENDING::before{background:var(--amber)}
+.badge-APPROVED{background:var(--emerald-l);color:#065f46}.badge-APPROVED::before{background:var(--emerald)}
+.badge-REJECTED{background:var(--rose-l);color:#9f1239}.badge-REJECTED::before{background:var(--rose)}
+.leave-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:6px}
+.lb-ANNUAL{background:var(--sky-l);color:#0369a1}.lb-SICK{background:var(--amber-l);color:#92400e}
+.bal{font-weight:700;font-size:15px}.bal.g{color:var(--emerald)}.bal.b{color:var(--sky)}
+.actions{display:flex;gap:8px}
+.empty{text-align:center;padding:56px 20px;color:var(--text3)}
+.empty-icon{font-size:44px;margin-bottom:14px;opacity:.3}
+
+/* modal */
+.modal-bg{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(28,25,23,.45);backdrop-filter:blur(4px);z-index:9000;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal-box{background:var(--bg-card);border-radius:var(--r-lg);padding:32px;width:440px;max-width:90vw;box-shadow:0 25px 50px rgba(0,0,0,.2);animation:modalIn .25s ease-out}
+@keyframes modalIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal-box h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.modal-box p{font-size:14px;color:var(--text2);margin-bottom:24px;line-height:1.7}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end}
+
+/* responsive */
+@media(max-width:900px){.sidebar{display:none}.main{margin-left:0}.page-content{padding:20px 16px}.form-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:1fr 1fr}.login-page{flex-direction:column}.login-left{padding:40px 24px}.login-right{width:100%;padding:24px}.login-tagline{font-size:28px}.login-features{flex-direction:column;gap:12px}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     TOAST CONTAINER
+     ═══════════════════════════════════════════════════════ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     LOGIN PAGE
+     ═══════════════════════════════════════════════════════ -->
+<div class="login-page" id="loginPage">
+  <div class="login-left">
+    <div class="login-brand">
+      <div class="login-brand-icon">&#128203;</div>
+      <h1>LeaveFlow</h1>
+    </div>
+    <h2 class="login-tagline">Manage team <span>leave requests</span> effortlessly</h2>
+    <p class="login-desc">Apply for leave, track balances, and handle approvals — all in one beautiful place.</p>
+    <div class="login-features">
+      <div class="login-feat"><div class="login-feat-dot"></div>Instant Applications</div>
+      <div class="login-feat"><div class="login-feat-dot"></div>Real-time Balances</div>
+      <div class="login-feat"><div class="login-feat-dot"></div>Admin Approvals</div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-card">
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to your account to continue</p>
+
+      <div class="login-tabs">
+        <button class="login-tab active" onclick="switchLoginTab('employee')">Employee</button>
+        <button class="login-tab" onclick="switchLoginTab('admin')">Administrator</button>
+      </div>
+
+      <!-- Employee Login -->
+      <div class="login-panel active" id="panel-employee">
+        <div class="fg">
+          <label>Select Your Name</label>
+          <select id="empSelect"><option value="">Loading employees...</option></select>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="loginAsEmployee()">Sign In as Employee</button>
+      </div>
+
+      <!-- Admin Login -->
+      <div class="login-panel" id="panel-admin">
+        <div class="fg">
+          <label>Admin Password</label>
+          <input type="password" id="adminPass" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')loginAsAdmin()">
+        </div>
+        <button class="btn btn-primary btn-full" onclick="loginAsAdmin()">Sign In as Admin</button>
+      </div>
+
+      <div class="accs">
+        <h4>Demo Credentials</h4>
+        <div class="acc-row"><span class="acc-role adm">Admin</span><span class="acc-name">Administrator</span><span class="acc-creds">admin123</span></div>
+        <div class="acc-row"><span class="acc-role emp">Employee</span><span class="acc-name">Mosa, Thabo, Lerato, Sipho</span><span class="acc-creds">select name</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN APPLICATION
+     ═══════════════════════════════════════════════════════ -->
+<div class="app" id="appLayout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <div class="sb-brand-icon">&#128203;</div>
+      <div><h2>LeaveFlow</h2><small>Leave Management</small></div>
+    </div>
+    <nav class="sb-nav" id="sidebarNav"></nav>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sbAvatar">?</div>
+        <div><div class="sb-user-name" id="sbName">—</div><div class="sb-user-role" id="sbRole">—</div></div>
+      </div>
+      <button class="signout-btn" onclick="signOut()">Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-right">
+        <span class="topbar-pill" id="topbarPill">Employee</span>
+      </div>
+    </header>
+    <div class="page-content" id="pageContent"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     DECLINE MODAL
+     ═══════════════════════════════════════════════════════ -->
+<div class="modal-bg" id="declineModal">
+  <div class="modal-box">
+    <h3>&#9888;&#65039; Decline Leave Request</h3>
+    <p>Are you sure you want to decline request <strong id="declineId">#0</strong> from <strong id="declineName">—</strong>? This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-reject" onclick="confirmDecline()">Decline Request</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════════════════ */
+var currentUser = null;       // { name, role, department, id }
+var allEmployees = [];
+var pendingDeclineId = null;
+
+/* ═══════════════════════════════════════════════════════
+   INIT — Load employees for the login dropdown
+   ═══════════════════════════════════════════════════════ */
+fetch('/api/employees').then(function(r){return r.json()}).then(function(data){
+  allEmployees = data;
+  var sel = document.getElementById('empSelect');
+  sel.innerHTML = '<option value="">Choose your name...</option>';
+  data.forEach(function(e){
+    sel.innerHTML += '<option value="'+e.id+'">'+e.name+' — '+e.department+'</option>';
+  });
+});
+
+/* ═══════════════════════════════════════════════════════
+   LOGIN
+   ═══════════════════════════════════════════════════════ */
+function switchLoginTab(tab) {
+  document.querySelectorAll('.login-tab').forEach(function(t){t.classList.remove('active')});
+  document.querySelectorAll('.login-panel').forEach(function(p){p.classList.remove('active')});
+  if(tab==='employee'){
+    document.querySelectorAll('.login-tab')[0].classList.add('active');
+    document.getElementById('panel-employee').classList.add('active');
+  } else {
+    document.querySelectorAll('.login-tab')[1].classList.add('active');
+    document.getElementById('panel-admin').classList.add('active');
+  }
+}
+
+function loginAsEmployee() {
+  var sel = document.getElementById('empSelect');
+  var id = sel.value;
+  if(!id){toast('Please select your name','error');return}
+  var emp = allEmployees.find(function(e){return e.id==id});
+  if(!emp){toast('Employee not found','error');return}
+  currentUser = {name:emp.name, role:'EMPLOYEE', department:emp.department, id:emp.id};
+  enterApp();
+}
+
+function loginAsAdmin() {
+  var pass = document.getElementById('adminPass').value.trim();
+  if(pass !== 'admin123'){toast('Invalid admin password','error');return}
+  currentUser = {name:'Admin', role:'ADMIN', department:'Management', id:null};
+  enterApp();
+}
+
+function signOut() {
+  currentUser = null;
+  document.getElementById('appLayout').classList.remove('visible');
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('adminPass').value = '';
+}
+
+/* ═══════════════════════════════════════════════════════
+   ENTER APP — Build sidebar + show dashboard
+   ═══════════════════════════════════════════════════════ */
+function enterApp() {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('appLayout').classList.add('visible');
+  var isAdmin = currentUser.role === 'ADMIN';
+
+  // Sidebar avatar
+  document.getElementById('sbAvatar').textContent = currentUser.name.charAt(0);
+  document.getElementById('sbAvatar').className = 'sb-avatar ' + (isAdmin?'adm':'emp');
+  document.getElementById('sbName').textContent = currentUser.name;
+  document.getElementById('sbRole').textContent = isAdmin ? 'Administrator' : currentUser.department;
+
+  // Topbar pill
+  var pill = document.getElementById('topbarPill');
+  pill.textContent = isAdmin ? '🛡 Admin' : '👤 Employee';
+  pill.className = 'topbar-pill ' + (isAdmin?'adm':'emp');
+
+  buildSidebar();
+  navigate('dashboard');
+}
+
+/* ═══════════════════════════════════════════════════════
+   SIDEBAR
+   ═══════════════════════════════════════════════════════ */
+function buildSidebar() {
+  var isAdmin = currentUser.role === 'ADMIN';
+  var html = '<div class="nav-label">Main</div>';
+  html += navItem('dashboard','&#128202;','Dashboard');
+  html += navItem('apply','&#9998;&#65039;','Apply for Leave');
+  if(!isAdmin) html += navItem('myrequests','&#128196;','My Requests');
+  if(isAdmin){
+    html += '<div class="nav-label" style="margin-top:12px">Administration</div>';
+    html += navItem('approvals','&#9989;','Approvals','<span class="nav-badge" id="pendBadge" style="display:none">0</span>');
+    html += navItem('allrequests','&#128203;','All Requests');
+    html += navItem('employees','&#128101;','Employees');
+  }
+  document.getElementById('sidebarNav').innerHTML = html;
+  if(isAdmin) refreshPendingBadge();
+}
+
+function navItem(page, icon, label, extra) {
+  return '<div class="nav-item" data-page="'+page+'" onclick="navigate(\''+page+'\')">' +
+    '<span class="nav-icon">'+icon+'</span>'+label+(extra||'')+'</div>';
+}
+
+function setActiveNav(page) {
+  document.querySelectorAll('.nav-item').forEach(function(n){
+    n.classList.toggle('active', n.getAttribute('data-page')===page);
+  });
+}
+
+function refreshPendingBadge() {
+  fetch('/api/leaves/pending').then(function(r){return r.json()}).then(function(data){
+    var badge = document.getElementById('pendBadge');
+    if(badge){badge.textContent=data.length;badge.style.display=data.length>0?'inline':'none'}
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   NAVIGATION / ROUTING
+   ═══════════════════════════════════════════════════════ */
+function navigate(page) {
+  setActiveNav(page);
+  var titles = {dashboard:'Dashboard',apply:'Apply for Leave',myrequests:'My Requests',approvals:'Leave Approvals',allrequests:'All Requests',employees:'Employees'};
+  document.getElementById('topbarTitle').textContent = titles[page]||'Dashboard';
+
+  var pc = document.getElementById('pageContent');
+  pc.style.opacity='0';pc.style.transform='translateY(12px)';
+  setTimeout(function(){
+    if(page==='dashboard') renderDashboard();
+    else if(page==='apply') renderApplyForm();
+    else if(page==='myrequests') renderMyRequests();
+    else if(page==='approvals') renderApprovals();
+    else if(page==='allrequests') renderAllRequests();
+    else if(page==='employees') renderEmployees();
+    pc.style.transition='opacity .3s,transform .3s';pc.style.opacity='1';pc.style.transform='translateY(0)';
+    setTimeout(function(){pc.style.transition=''},300);
+  },80);
+}
+
+/* ═══════════════════════════════════════════════════════
+   DASHBOARD
+   ═══════════════════════════════════════════════════════ */
+function renderDashboard() {
+  var isAdmin = currentUser.role==='ADMIN';
+  var pc = document.getElementById('pageContent');
+
+  if(isAdmin){
+    Promise.all([
+      fetch('/api/employees').then(function(r){return r.json()}),
+      fetch('/api/leaves').then(function(r){return r.json()})
+    ]).then(function(results){
+      var emps=results[0], leaves=results[1];
+      allEmployees=emps;
+      var pend=leaves.filter(function(l){return l.status==='PENDING'}).length;
+      var appv=leaves.filter(function(l){return l.status==='APPROVED'}).length;
+      var rej=leaves.filter(function(l){return l.status==='REJECTED'}).length;
+      var recent=leaves.slice(-8).reverse();
+
+      pc.innerHTML =
+        '<div class="page-header"><h1>Dashboard</h1><p>Organization overview — manage leave requests across all departments.</p></div>' +
+        '<div class="stat-grid">' +
+          statCard('&#128101;','Total Employees',emps.length,'registered staff','violet') +
+          statCard('&#9203;','Pending',pend,'needs your action','amber') +
+          statCard('&#9989;','Approved',appv,'this period','emerald') +
+          statCard('&#10060;','Declined',rej,'this period','rose') +
+        '</div>' +
+        '<div class="card"><div class="card-hd"><h3>&#128196; Recent Requests</h3></div>' +
+        '<div class="table-wrap">' + leaveTable(recent, true, false) + '</div></div>';
+    });
+  } else {
+    Promise.all([
+      fetch('/api/employees/'+currentUser.id).then(function(r){return r.json()}),
+      fetch('/api/leaves').then(function(r){return r.json()})
+    ]).then(function(results){
+      var emp=results[0], allLeaves=results[1];
+      var my=allLeaves.filter(function(l){return l.employeeName===currentUser.name});
+      var pend=my.filter(function(l){return l.status==='PENDING'}).length;
+      var appv=my.filter(function(l){return l.status==='APPROVED'}).length;
+      var recent=my.slice(-5).reverse();
+
+      pc.innerHTML =
+        '<div class="page-header"><h1>Dashboard</h1><p>Welcome back, '+currentUser.name+'! Here\'s your leave overview.</p></div>' +
+        '<div class="stat-grid">' +
+          statCard('&#127796;','Annual Leave',emp.annualLeaveBalance,'days remaining','emerald') +
+          statCard('&#129657;','Sick Leave',emp.sickLeaveBalance,'days remaining','sky') +
+          statCard('&#9203;','Pending',pend,'awaiting approval','amber') +
+          statCard('&#9989;','Approved',appv,'this period','indigo') +
+        '</div>' +
+        '<div class="card"><div class="card-hd"><h3>&#128196; Recent Requests</h3></div>' +
+        '<div class="table-wrap">' + leaveTable(recent, false, false) + '</div></div>';
+    });
+  }
+}
+
+function statCard(icon, label, value, sub, color) {
+  return '<div class="stat-card c-'+color+'">' +
+    '<div class="stat-icon i-'+color+'">'+icon+'</div>' +
+    '<div class="stat-label">'+label+'</div>' +
+    '<div class="stat-value v-'+color+'">'+value+'</div>' +
+    '<div class="stat-sub">'+sub+'</div></div>';
+}
+
+/* ═══════════════════════════════════════════════════════
+   LEAVE TABLE BUILDER
+   ═══════════════════════════════════════════════════════ */
+function leaveTable(leaves, showName, showActions) {
+  if(!leaves || leaves.length===0){
+    return '<div class="empty"><div class="empty-icon">&#128237;</div><p>No leave requests found</p></div>';
+  }
+  var h = '<table><thead><tr><th>ID</th>';
+  if(showName) h += '<th>Employee</th>';
+  h += '<th>Type</th><th>Start</th><th>End</th><th>Days</th><th>Reason</th><th>Status</th>';
+  if(showActions) h += '<th>Actions</th>';
+  h += '</tr></thead><tbody>';
+  leaves.forEach(function(l){
+    var days = dateDiff(l.startDate, l.endDate);
+    h += '<tr id="row-'+l.id+'"><td style="color:var(--text3)">#'+l.id+'</td>';
+    if(showName) h += '<td class="emp-name">'+l.employeeName+'</td>';
+    h += '<td><span class="leave-badge lb-'+l.leaveType+'">'+l.leaveType+'</span></td>';
+    h += '<td>'+l.startDate+'</td><td>'+l.endDate+'</td><td>'+days+'</td>';
+    h += '<td>'+(l.reason||'—')+'</td>';
+    h += '<td><span class="badge badge-'+l.status+'">'+l.status+'</span></td>';
+    if(showActions && l.status==='PENDING'){
+      h += '<td class="actions">' +
+        '<button class="btn btn-approve btn-sm" onclick="approveLeave('+l.id+')">&#10003; Approve</button>' +
+        '<button class="btn btn-reject btn-sm" onclick="openDecline('+l.id+',\''+esc(l.employeeName)+'\')">&#10005; Decline</button></td>';
+    } else if(showActions) {
+      h += '<td>—</td>';
+    }
+    h += '</tr>';
+  });
+  h += '</tbody></table>';
+  return h;
+}
+
+function dateDiff(s,e){
+  if(!s||!e)return 0;
+  var a=new Date(s),b=new Date(e);
+  return Math.round((b-a)/(86400000))+1;
+}
+function esc(s){return s.replace(/'/g,"\\'")}
+
+/* ═══════════════════════════════════════════════════════
+   APPLY FOR LEAVE
+   ═══════════════════════════════════════════════════════ */
+function renderApplyForm() {
+  var isAdmin = currentUser.role==='ADMIN';
+  var today = new Date().toISOString().split('T')[0];
+  var tomorrow = new Date(Date.now()+86400000).toISOString().split('T')[0];
+
+  var empSelect = '';
+  if(isAdmin){
+    empSelect = '<div class="fg"><label>Employee</label><select id="fEmpName">';
+    empSelect += '<option value="">Select employee...</option>';
+    allEmployees.forEach(function(e){
+      empSelect += '<option value="'+e.name+'">'+e.name+' — '+e.department+'</option>';
+    });
+    empSelect += '</select></div>';
+  }
+
+  document.getElementById('pageContent').innerHTML =
+    '<div class="page-header"><h1>Apply for Leave</h1><p>Submit a new leave request</p></div>' +
+    '<div id="applyAlert"></div>' +
+    '<div class="card"><div class="card-bd">' +
+    '<div class="form-grid">' +
+      empSelect +
+      '<div class="fg"><label>Leave Type</label><select id="fType">' +
+        '<option value="ANNUAL">&#127796; Annual Leave</option><option value="SICK">&#129657; Sick Leave</option></select></div>' +
+      '<div class="fg"><label>Start Date</label><input type="date" id="fStart" value="'+today+'"></div>' +
+      '<div class="fg"><label>End Date</label><input type="date" id="fEnd" value="'+tomorrow+'"></div>' +
+      '<div class="fg full"><label>Reason</label><textarea id="fReason" placeholder="Brief reason for your leave request..."></textarea></div>' +
+    '</div><br>' +
+    '<button class="btn btn-primary" id="submitBtn" onclick="submitLeave()">Submit Application</button>' +
+    '</div></div>';
+
+  // Date validation
+  var sd=document.getElementById('fStart'), ed=document.getElementById('fEnd');
+  sd.addEventListener('change',function(){ed.min=sd.value;if(ed.value&&ed.value<sd.value)ed.value=sd.value});
+}
+
+function submitLeave() {
+  var isAdmin = currentUser.role==='ADMIN';
+  var name = isAdmin ? document.getElementById('fEmpName').value : currentUser.name;
+  if(!name){toast('Please select an employee','error');return}
+
+  var btn = document.getElementById('submitBtn');
+  btn.disabled=true; btn.textContent='Submitting...';
+
+  var body = {
+    employeeName: name,
+    leaveType: document.getElementById('fType').value,
+    startDate: document.getElementById('fStart').value,
+    endDate: document.getElementById('fEnd').value,
+    reason: document.getElementById('fReason').value
+  };
+
+  fetch('/api/leaves',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  .then(function(r){return r.json().then(function(b){return{ok:r.ok,body:b}})})
+  .then(function(res){
+    btn.disabled=false; btn.textContent='Submit Application';
+    if(res.ok){
+      toast('Leave request #'+res.body.id+' submitted successfully!','success');
+      document.getElementById('fReason').value='';
+      if(currentUser.role==='ADMIN') refreshPendingBadge();
+    } else {
+      toast(res.body.error||'Something went wrong','error');
+    }
+  }).catch(function(err){
+    btn.disabled=false; btn.textContent='Submit Application';
+    toast('Network error: '+err.message,'error');
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   MY REQUESTS
+   ═══════════════════════════════════════════════════════ */
+function renderMyRequests() {
+  fetch('/api/leaves').then(function(r){return r.json()}).then(function(data){
+    var my = data.filter(function(l){return l.employeeName===currentUser.name}).reverse();
+    document.getElementById('pageContent').innerHTML =
+      '<div class="page-header"><h1>My Requests</h1><p>Track the status of your leave applications</p></div>' +
+      '<div class="card"><div class="table-wrap">' + leaveTable(my, false, false) + '</div></div>';
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   APPROVALS (Admin)
+   ═══════════════════════════════════════════════════════ */
+function renderApprovals() {
+  fetch('/api/leaves/pending').then(function(r){return r.json()}).then(function(data){
+    document.getElementById('pageContent').innerHTML =
+      '<div class="page-header"><h1>Leave Approvals</h1><p>Review and manage pending leave requests</p></div>' +
+      '<div id="approvalAlert"></div>' +
+      '<div class="card"><div class="table-wrap" id="approvalTable">' + leaveTable(data, true, true) + '</div></div>';
+  });
+}
+
+function approveLeave(id) {
+  fetch('/api/leaves/'+id+'/approve',{method:'PUT'})
+  .then(function(r){return r.json().then(function(b){return{ok:r.ok,body:b}})})
+  .then(function(res){
+    if(res.ok){
+      toast('Request #'+id+' has been approved!','success');
+      fadeRemoveRow(id);
+      refreshPendingBadge();
+    } else {
+      toast(res.body.error||'Failed to approve','error');
+    }
+  }).catch(function(){toast('Network error','error')});
+}
+
+function openDecline(id, name) {
+  pendingDeclineId = id;
+  document.getElementById('declineId').textContent = '#'+id;
+  document.getElementById('declineName').textContent = name;
+  document.getElementById('declineModal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('declineModal').classList.remove('show');
+  pendingDeclineId = null;
+}
+
+function confirmDecline() {
+  if(!pendingDeclineId) return;
+  var id = pendingDeclineId;
+  closeModal();
+  fetch('/api/leaves/'+id+'/reject',{method:'PUT'})
+  .then(function(r){return r.json().then(function(b){return{ok:r.ok,body:b}})})
+  .then(function(res){
+    if(res.ok){
+      toast('Request #'+id+' has been declined.','success');
+      fadeRemoveRow(id);
+      refreshPendingBadge();
+    } else {
+      toast(res.body.error||'Failed to decline','error');
+    }
+  }).catch(function(){toast('Network error','error')});
+}
+
+function fadeRemoveRow(id) {
+  var row = document.getElementById('row-'+id);
+  if(row){
+    row.style.transition='opacity .35s, transform .35s';
+    row.style.opacity='0'; row.style.transform='translateX(20px)';
+    setTimeout(function(){
+      row.remove();
+      // Check if table is now empty
+      var tbody = document.querySelector('#approvalTable tbody');
+      if(tbody && tbody.querySelectorAll('tr').length===0){
+        document.getElementById('approvalTable').innerHTML =
+          '<div class="empty"><div class="empty-icon">&#9989;</div><p>All caught up — no pending requests!</p></div>';
+      }
+    },350);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   ALL REQUESTS (Admin)
+   ═══════════════════════════════════════════════════════ */
+function renderAllRequests() {
+  fetch('/api/leaves').then(function(r){return r.json()}).then(function(data){
+    document.getElementById('pageContent').innerHTML =
+      '<div class="page-header"><h1>All Requests</h1><p>Complete overview of all leave requests across the organization</p></div>' +
+      '<div class="card"><div class="table-wrap">' + leaveTable(data.reverse(), true, false) + '</div></div>';
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   EMPLOYEES (Admin)
+   ═══════════════════════════════════════════════════════ */
+function renderEmployees() {
+  fetch('/api/employees').then(function(r){return r.json()}).then(function(data){
+    allEmployees = data;
+    var html = '<div class="page-header"><h1>Employees &amp; Balances</h1><p>View all employees and their remaining leave days</p></div>';
+    if(data.length===0){
+      html += '<div class="card"><div class="empty"><div class="empty-icon">&#128101;</div><p>No employees found</p></div></div>';
+    } else {
+      html += '<div class="card"><div class="table-wrap"><table><thead><tr>' +
+        '<th>ID</th><th>Name</th><th>Department</th><th>Annual Leave</th><th>Sick Leave</th></tr></thead><tbody>';
+      data.forEach(function(e){
+        html += '<tr><td style="color:var(--text3)">#'+e.id+'</td><td class="emp-name">'+e.name+'</td>' +
+          '<td>'+e.department+'</td>' +
+          '<td><span class="bal g">'+e.annualLeaveBalance+'</span> days</td>' +
+          '<td><span class="bal b">'+e.sickLeaveBalance+'</span> days</td></tr>';
+      });
+      html += '</tbody></table></div></div>';
+    }
+    document.getElementById('pageContent').innerHTML = html;
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   TOAST NOTIFICATIONS
+   ═══════════════════════════════════════════════════════ */
+function toast(msg, type) {
+  var container = document.getElementById('toastContainer');
+  var el = document.createElement('div');
+  el.className = 'toast toast-' + type;
+  el.innerHTML = (type==='success'?'&#9989; ':'&#10060; ') + msg;
+  container.appendChild(el);
+  setTimeout(function(){
+    el.style.animation = 'slideOut .3s ease-in forwards';
+    setTimeout(function(){el.remove()},300);
+  },4000);
+}
+
+/* Close modal on backdrop click */
+document.getElementById('declineModal').addEventListener('click',function(e){
+  if(e.target===this) closeModal();
+});
+</script>
+
+</body>
+</html>
